@@ -13,7 +13,7 @@
 - Swift の構文、標準ライブラリの使い方
 - より安全または簡潔に書ける点
 - 覚えるべきアルゴリズムパターン
-- `Reviews/DayXX.md` に残すべき復習メモ
+- `Daily/YYYY-MM-DD/Review.md` に残すべき復習メモ
 
 重要:
 
@@ -24,5 +24,6 @@
 
 対象:
 
-- 問題: Problems/DayXX/ProblemXX.md
-- 解答: Solutions/DayXX/ProblemXX.swift
+- 問題: Daily/YYYY-MM-DD/Problems/ProblemXX.md
+- 解答: Daily/YYYY-MM-DD/Solutions/ProblemXX.swift
+- レビューメモ: Daily/YYYY-MM-DD/Review.md

@@ -2,65 +2,86 @@
 
 このリポジトリは、Hireroo 形式のコーディングテスト対策として、Swift でアルゴリズム問題を毎日練習するための軽量な学習環境です。
 
-Xcode プロジェクトは作らず、ターミナル上で Swift ファイルを実行します。進捗、解答、レビュー、間違いログは Git で管理します。
+Xcode プロジェクトは作らず、ターミナル上で Swift ファイルを実行します。問題、解答、レビュー、間違いログは Git で管理します。
 
 ## 重要ルール
 
-問題を生成するとき、AI に解答コードを出させないでください。まず自分で `Solutions/DayXX/ProblemXX.swift` に解答を書き、その後でレビューを依頼します。
+AI には問題だけを生成してもらいます。自分で解く前に、AI に解答コードや詳しい解法を出させないでください。
 
-## ディレクトリ構成
+解答を書いたあとに、`Skills/review_solution.md` を使ってレビューを依頼します。
+
+## 日付ベースの管理
+
+毎日の学習記録は `Daily/YYYY-MM-DD/` に保存します。
 
 ```text
-.
-├── Templates/
-├── Problems/
-├── Solutions/
-├── Reviews/
-├── Mistakes/
-├── StudyPlan/
-├── Skills/
-└── Scripts/
+Daily/
+└── 2026-06-04/
+    ├── Problems/
+    │   ├── Problem01.md
+    │   ├── Problem02.md
+    │   └── Problem03.md
+    ├── Solutions/
+    │   ├── Problem01.swift
+    │   ├── Problem02.swift
+    │   └── Problem03.swift
+    └── Review.md
 ```
+
+- 問題文: `Daily/YYYY-MM-DD/Problems/`
+- Swift の解答: `Daily/YYYY-MM-DD/Solutions/`
+- その日のレビュー: `Daily/YYYY-MM-DD/Review.md`
+- 間違いログ: `Mistakes/mistakes.md`
 
 ## 毎日の進め方
 
 1. `Skills/generate_problem.md` のプロンプトを使って、その日のテーマに合う問題を AI に生成してもらう。
-2. `Problems/DayXX/ProblemXX.md` に問題文を保存する。
-3. `Solutions/DayXX/ProblemXX.swift` に Swift で解答を書く。
+2. 問題文を `Daily/YYYY-MM-DD/Problems/ProblemXX.md` に保存する。
+3. 自分で `Daily/YYYY-MM-DD/Solutions/ProblemXX.swift` に Swift の解答を書く。
 4. `Scripts/run.sh` で解答を実行する。
 5. `Skills/review_solution.md` のプロンプトを使って AI にレビューしてもらう。
-6. レビュー結果を `Reviews/DayXX.md` に保存する。
+6. レビュー結果を `Daily/YYYY-MM-DD/Review.md` に保存する。
 7. `Mistakes/mistakes.md` に間違いを追記する。
-8. その日の作業を Git にコミットする。
+8. その日の作業を Git にコミットしてプッシュする。
 
 ## 解答の実行方法
 
 ```sh
-./Scripts/run.sh Solutions/Day01/Problem01.swift
+./Scripts/run.sh Daily/2026-06-04/Solutions/Problem01.swift
 ```
 
 標準入力が必要な問題は、実行後にターミナルへ入力してください。
 
-## 次の日のフォルダ作成
+## 新しい日付フォルダの作成
+
+日付を指定して作成します。
 
 ```sh
-./Scripts/new_day.sh Day02
+./Scripts/new_day.sh 2026-06-05
 ```
 
-このコマンドは `Problems/Day02`、`Solutions/Day02`、`Reviews/Day02.md` を作成します。既存ファイルは上書きしません。
-
-## Git コミット例
+日付を省略した場合は、システム上の今日の日付で作成します。
 
 ```sh
-git add .
-git commit -m "Add Day01 algorithm practice setup"
+./Scripts/new_day.sh
 ```
 
-日々の学習後は、次のようにコミットすると履歴を追いやすくなります。
+既存ファイルは上書きしません。
+
+## コミットとプッシュ
+
+その日の作業をまとめてコミットしてプッシュするには、次のコマンドを使います。
 
 ```sh
-git add Problems/Day01 Solutions/Day01 Reviews/Day01.md Mistakes/mistakes.md
-git commit -m "Complete Day01 Swift algorithm practice"
+./Scripts/commit_day.sh 2026-06-04
+```
+
+手動で行う場合の例:
+
+```sh
+git add Daily/2026-06-04 Mistakes/mistakes.md README.md AGENTS.md Skills Scripts
+git commit -m "Practice 2026-06-04"
+git push origin main
 ```
 
 ## 学習ロードマップ

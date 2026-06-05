@@ -1,13 +1,14 @@
 #!/bin/sh
 
 if [ "$#" -lt 1 ]; then
-  echo "Usage: ./Scripts/new_day.sh DayXX"
-  exit 1
+  DAY="$(date +%F)"
+else
+  DAY="$1"
 fi
 
-DAY="$1"
+BASE="Daily/$DAY"
 
-mkdir -p "Problems/$DAY" "Solutions/$DAY" "Reviews"
+mkdir -p "$BASE/Problems" "$BASE/Solutions"
 
 create_problem() {
   FILE="$1"
@@ -17,47 +18,51 @@ create_problem() {
   fi
 
   cat > "$FILE" <<'EOF'
-# Title
+# DayXX - ProblemXX
+
+## Title
 
 TODO
 
-# Difficulty
+### 問題
 
 TODO
 
-# Theme
+---
 
-TODO
-
-# Problem
-
-TODO
-
-# Input
-
-TODO
-
-# Output
-
-TODO
-
-# Constraints
-
-TODO
-
-# Sample Input
+### 入力
 
 ```text
 TODO
 ```
 
-# Sample Output
+### 出力
 
 ```text
 TODO
 ```
 
-# Notes
+---
+
+### 条件
+
+* TODO
+
+---
+
+### 入力例 1
+
+```text
+TODO
+```
+
+### 出力例 1
+
+```text
+TODO
+```
+
+### 説明
 
 TODO
 EOF
@@ -115,12 +120,12 @@ create_review() {
 EOF
 }
 
-create_problem "Problems/$DAY/Problem01.md"
-create_problem "Problems/$DAY/Problem02.md"
-create_problem "Problems/$DAY/Problem03.md"
+create_problem "$BASE/Problems/Problem01.md"
+create_problem "$BASE/Problems/Problem02.md"
+create_problem "$BASE/Problems/Problem03.md"
 
-create_solution "Solutions/$DAY/Problem01.swift"
-create_solution "Solutions/$DAY/Problem02.swift"
-create_solution "Solutions/$DAY/Problem03.swift"
+create_solution "$BASE/Solutions/Problem01.swift"
+create_solution "$BASE/Solutions/Problem02.swift"
+create_solution "$BASE/Solutions/Problem03.swift"
 
-create_review "Reviews/$DAY.md"
+create_review "$BASE/Review.md"
