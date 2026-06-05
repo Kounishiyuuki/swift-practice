@@ -1,6 +1,6 @@
 # Repository AI Instructions
 
-This is a Swift algorithm practice repository for Hireroo-style coding test preparation.
+This is a Swift algorithm practice repository for general company coding test preparation, including internship screening, new graduate hiring, technical interviews, and platforms such as Hireroo.
 
 - Do not create an Xcode project.
 - Use plain Swift files only.
